@@ -5,10 +5,8 @@ import fs from "fs/promises";
 const PORT = 3000
 const app = express()
 app.use(json())
-// middle ware
+// middlewares
 app.use(express.urlencoded({extended:false}))
-
-
 app.use(async (req, res, next) => {
     try {
         await fs.appendFile(
@@ -22,7 +20,7 @@ app.use(async (req, res, next) => {
     }
 });
 
-
+// routes
 app.get('/',(req,res)=>{
     return res.send("Server Working properly")
 })
@@ -36,6 +34,7 @@ app.get('/user', (req, res) => {
 });
 
 app.get('/api/user',(req,res)=>{
+    res.setHeader('X-myName',"Ankush tiwari") // always try to add X in custom header
     return res.json(users)
 })
 
