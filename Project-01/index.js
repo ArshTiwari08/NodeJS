@@ -2,11 +2,26 @@ import express, { json } from "express"
 import users from "./MOCK_DATA.json" with { type: "json" }
 import fs from "fs/promises";
 
+const PORT = 3000
 const app = express()
 app.use(json())
 // middle ware
 app.use(express.urlencoded({extended:false}))
-const PORT = 3000
+
+
+app.use(async (req, res, next) => {
+    try {
+        await fs.appendFile(
+            "./log.txt",
+            `${Date.now()} :${req.ip} ${req.method} : ${req.path}\n`
+        );
+
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
+
 
 app.get('/',(req,res)=>{
     return res.send("Server Working properly")
