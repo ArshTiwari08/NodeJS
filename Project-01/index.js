@@ -53,7 +53,6 @@ app.route('/api/user/:id')
             message: "User not found"
         });
     }
-
     user.first_name = body.first_name ?? user.first_name;
     user.last_name = body.last_name ?? user.last_name;
     user.email = body.email ?? user.email;
