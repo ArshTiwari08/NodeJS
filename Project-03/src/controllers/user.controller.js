@@ -101,6 +101,31 @@ const updateUser = async (req, res) => {
     }
 };
 
+const getAllUser = async (req, res) => {
+    try {
+        const availableUser = await User.find({});
+
+        if (availableUser.length === 0) {
+            return res.status(404).json({
+                message: "Users not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Users fetched successfully",
+            totalUsers: availableUser.length,
+            user : availableUser
+            // users: availableUser.map((user)=>`${user.first_name}`)
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Internal server error",
+            error: error.message
+        });
+    }
+};
+
 const deleteUser = async (req, res) => {
     try {
         const { id } = req.params;
@@ -126,4 +151,4 @@ const deleteUser = async (req, res) => {
     }
 };
 
-export { newUser,getUser, updateUser,deleteUser};
+export { newUser,getUser, updateUser,getAllUser,deleteUser};
