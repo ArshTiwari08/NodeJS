@@ -1,2 +1,8 @@
 
 1796473466933 : ::1 GET : /api/users/getAllUser
+1796661159186 : ::1 GET : /
+1796661159602 : ::1 GET : /favicon.ico
+1796661455921 : ::1 POST : /api/users/newuser
+1796661498999 : ::1 POST : /api/users/newuser
+1796661545961 : ::1 GET : /api/users/getAllUser
+1796661556477 : ::1 GET : /api/users/getAllUser
