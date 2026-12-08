@@ -30,7 +30,25 @@
 
         .subtitle {
             color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        /* Add User Button */
+        .add-user-btn {
+            display: inline-block;
+            background: #22c55e;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
             margin-bottom: 30px;
+            transition: 0.3s;
+        }
+
+        .add-user-btn:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
         }
 
         .stats {
@@ -97,21 +115,48 @@
 <body>
     <div class="container">
         <h1>👋 User Dashboard</h1>
-        <p class="subtitle">Manage and monitor all registered users.</p>
 
+        <p class="subtitle">
+            Manage and monitor all registered users.
+        </p>
+
+        <!-- Add New User Button -->
+        <a href="/api/users/add" class="add-user-btn">
+            + Add New User
+        </a>
+
+        <!-- Total Users -->
         <div class="stats">
             <h2>Total Registered Users</h2>
             <h3><%= totalUsers %></h3>
         </div>
 
+        <!-- User Cards -->
         <% if (users.length > 0) { %>
             <div class="user-grid">
                 <% users.forEach((user, index) => { %>
                     <div class="user-card">
                         <h3>User #<%= index + 1 %></h3>
-                        <p><strong>Name:</strong> <%= user.first_name %> <%= user.last_name %></p>
-                        <p><strong>Email:</strong> <%= user.email %></p>
-                        <p><strong>Gender:</strong> <%= user.gender %></p>
+
+                        <p>
+                            <strong>Name:</strong>
+                            <%= user.first_name %> <%= user.last_name %>
+                        </p>
+
+                        <p>
+                            <strong>Email:</strong>
+                            <%= user.email %>
+                        </p>
+
+                        <p>
+                            <strong>Gender:</strong>
+                            <%= user.gender %>
+                        </p>
+
+                        <p>
+                            <strong>Job Title:</strong>
+                            <%= user.jobTitle %>
+                        </p>
                     </div>
                 <% }) %>
             </div>
