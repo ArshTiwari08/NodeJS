@@ -1,20 +1,14 @@
 import User from "../models/user.model.js";
 
-const newUser = async(req,res)=>{
+const newUser = async (req, res) => {
     try {
-        const { first_name, last_name, email, gender, job_title } = req.body;
-        if (!first_name || !last_name || !email || !gender || !job_title) {
-            return res.status(400).json({
-                message: "All  fields must be required"
-            });
-        }
-        const existingUser = await User.findOne({ email });
-
-        if (existingUser) {
-            return res.status(409).json({
-                message: "User already exists"
-            });
-        }
+        const {
+            first_name,
+            last_name,
+            email,
+            gender,
+            job_title
+        } = req.body;
 
         const user = await User.create({
             first_name,
@@ -24,15 +18,11 @@ const newUser = async(req,res)=>{
             jobTitle: job_title
         });
 
-        return res.status(201).json({
-            message: "User created successfully",
-            user
-        });
+        return res.redirect("/api/users/getAllUser");
+
     } catch (error) {
-        return res.status(500).json({
-            message: "Internal server error",
-            error: error.message
-        });
+        console.log(error);
+        return res.status(500).send("Internal Server Error");
     }
 };
 
@@ -105,24 +95,14 @@ const getAllUser = async (req, res) => {
     try {
         const availableUser = await User.find({});
 
-        if (availableUser.length === 0) {
-            return res.status(404).json({
-                message: "Users not found"
-            });
-        }
-
-        return res.status(200).json({
-            message: "Users fetched successfully",
+        return res.render("users", {
+            title: "User Dashboard",
             totalUsers: availableUser.length,
-            user : availableUser
-            // users: availableUser.map((user)=>`${user.first_name}`)
+            users: availableUser
         });
 
     } catch (error) {
-        return res.status(500).json({
-            message: "Internal server error",
-            error: error.message
-        });
+        return res.status(500).send("Internal Server Error");
     }
 };
 

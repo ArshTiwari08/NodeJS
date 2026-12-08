@@ -1,11 +1,32 @@
-import express from "express"
-import { newUser,getUser,updateUser,getAllUser,deleteUser} from "../controllers/user.controller.js";
+import express from "express";
+
+import {
+    newUser,
+    getUser,
+    updateUser,
+    getAllUser,
+    deleteUser
+} from "../controllers/user.controller.js";
 
 const router = express.Router();
 
+// Display all users
+router.get("/getAllUser", getAllUser);
+
+// Display add user form
+router.get("/add", (req, res) => {
+    res.render("addUser");
+});
+
 router.post("/newuser", newUser);
+
+// Display single user
 router.get("/getuser/:id", getUser);
-router.patch("/updateUser/:id",updateUser);
-router.delete("/deleteUser/:id",deleteUser)
-router.get("/getAllUser",getAllUser)
+
+// Update user
+router.post("/updateUser/:id", updateUser);
+
+// Delete user
+router.post("/deleteUser/:id", deleteUser);
+
 export default router;
