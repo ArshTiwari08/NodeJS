@@ -6,3 +6,4 @@
 1796661498999 : ::1 POST : /api/users/newuser
 1796661545961 : ::1 GET : /api/users/getAllUser
 1796661556477 : ::1 GET : /api/users/getAllUser
+1796729015818 : ::1 GET : /api/users/getAllUser
