@@ -61,7 +61,7 @@ async function handleUserLogin(req, res) {
             });
         }
 
-        return res.render("home", {
+        return res.render("/", {
             name: user.name
         });
 
